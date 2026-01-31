@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Demande de congé</title>
+    <style>
+        label { font-weight: bold; }
+        input[type="text"], input[type="date"] { width: 300px; padding: 5px; margin-top: 5px; }
+        button { background-color: #4CAF50; color: white; padding: 8px 15px; border: none; cursor: pointer; }
+        .erreur { color: red; background-color: #ffe6e6; padding: 8px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>
+        <% if (demande && demande.id) { %>
+            Modifier une demande
+        <% } else { %>
+            Nouvelle demande de congé
+        <% } %>
+    </h1>
+
+    <% if (erreurs && erreurs.length > 0) { %>
+        <div class="erreur">
+            <ul>
+                <% for (let e of erreurs) { %>
+                    <li><%= e %></li>
+                <% } %>
+            </ul>
+        </div><br>
+    <% } %>
+
+    <form method="post" action="/conges<%= demande && demande.id ? '/' + demande.id : '' %>">
+        <% if (!demande || !demande.id) { %>
+            <label>Nom:</label><br>
+            <input type="text" name="employee_name" required value=""><br><br>
+        <% } else { %>
+            <input type="hidden" name="employee_name" value="<%= demande.employee_name %>">
+        <% } %>
+
+        <label>Date début:</label><br>
+        <input type="date" name="start_date" required value="<%= demande ? demande.start_date : '' %>"><br><br>
+
+        <label>Date fin:</label><br>
+        <input type="date" name="end_date" required value="<%= demande ? demande.end_date : '' %>"><br><br>
+
+        <label>Motif:</label><br>
+        <input type="text" name="motif" required value="<%= demande ? demande.motif : '' %>"><br><br>
+
+
+        <button type="submit">💾 Enregistrer</button>
+    </form>
+    <br>
+    <a href="/conges">⬅ Retour</a>
+</body>
+</html>

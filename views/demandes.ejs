@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Mes demandes de congés</title>
+    <style>
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: center; }
+        th { background-color: #4CAF50; color: white; }
+        a { color: #2196F3; text-decoration: none; }
+        button { background-color: #f44336; color: white; border: none; padding: 5px 10px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Mes demandes de congés</h1>
+    <a href="/conges/nouveau">➕ Nouvelle demande</a><br><br>
+
+    <table>
+        <tr>
+            <th>Nom</th>
+            <th>Date début</th>
+            <th>Date fin</th>
+            <th>Motif</th>
+            <th>Statut</th>
+            <th>Actions</th>
+        </tr>
+        <% for (let d of liste) { %>
+            <tr>
+                <td><%= d.employee_name %></td>
+                <td><%= new Date(d.start_date).toLocaleDateString('fr-FR') %></td>
+                <td><%= new Date(d.end_date).toLocaleDateString('fr-FR') %></td>
+                <td><%= d.motif %></td>
+                <td><%= d.status %></td>
+                <td>
+                    <% if (d.status === 'EN_ATTENTE') { %>
+                        <a href="/conges/<%= d.id %>/modifier">✏️ Modifier</a>
+                        <form action="/conges/<%= d.id %>/supprimer" method="post" style="display:inline;">
+                            <button type="submit" onclick="return confirm('Supprimer?')">🗑</button>
+                        </form>
+                    <% } else { %>
+                        -
+                    <% } %>
+                </td>
+            </tr>
+        <% } %>
+    </table>
+</body>
+</html>
